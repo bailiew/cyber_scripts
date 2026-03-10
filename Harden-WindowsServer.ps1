@@ -12,13 +12,11 @@
 # ─────────────────────────────────────────────
 
 # Local accounts to KEEP (always keep Administrator; add others as needed)
-$accountsToKeep = @("Administrator")
+$accountsToKeep = @("Administrator", "vagrant")
 
 # Ports to BLOCK inbound via netsh (add/remove as needed)
 $portsToBlock = @(
     @{ Port = 23;    Protocol = "TCP"; Name = "Telnet" },
-    @{ Port = 21;    Protocol = "TCP"; Name = "FTP" },
-    @{ Port = 20;    Protocol = "TCP"; Name = "FTP-Data" },
     @{ Port = 69;    Protocol = "UDP"; Name = "TFTP" },
     @{ Port = 161;   Protocol = "UDP"; Name = "SNMP" },
     @{ Port = 162;   Protocol = "UDP"; Name = "SNMP-Trap" },
@@ -32,7 +30,6 @@ $portsToBlock = @(
 # Services to DISABLE (verify these aren't needed in your environment)
 $servicesToDisable = @(
     "Telnet",         # Telnet Server
-    "FTPSVC",         # IIS FTP (if not used)
     "SNMP",           # SNMP Service
     "SNMPTrap",       # SNMP Trap
     "RemoteRegistry", # Remote Registry
